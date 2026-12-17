@@ -116,6 +116,11 @@ class Queue
                         ->leftJoin('mod_firmvera_map as cr', function ($j) {
                             $j->on('cr.local_id', '=', 'tblinvoices.id')->where('cr.entity', '=', 'credit');
                         })
+                        // Already in the queue: one FirmVera rejected stays failed until staff click Retry
+                        ->leftJoin('mod_firmvera_queue as q', function ($j) {
+                            $j->on('q.local_id', '=', 'tblinvoices.id')->where('q.entity', '=', 'credit');
+                        })
+                        ->whereNull('q.id')
                         ->where('tblinvoices.credit', '>', 0)
                         ->where('inv.remote_state', 'issued')
                         ->whereRaw('ROUND(tblinvoices.credit * 100) > COALESCE(cr.amount_cents, 0)')

@@ -15,7 +15,7 @@ if (!defined('WHMCS')) {
 
 class Api
 {
-    const USER_AGENT = 'FirmVera-WHMCS/1.0.0';
+    const USER_AGENT = 'FirmVera-WHMCS/1.0.1';
 
     private $host;
     private $key;

@@ -25,7 +25,7 @@ function firmvera_config()
     return [
         'name' => 'FirmVera',
         'description' => 'Sync WHMCS clients, invoices, payments, refunds, services and renewals to FirmVera.',
-        'version' => '1.0.0',
+        'version' => '1.0.1',
         'author' => '<a href="https://knkws.com" target="_blank">K &amp; K Web Services</a>',
         'language' => 'english',
         'fields' => [
